@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Golden Cedar Retreat</title>
+  <!-- Font: Switzer + EB Garamond -->
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&f[]=eb-garamond@400,500,600,700&display=swap">
+  <style>
+    /* ---------- reset & base ---------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f8f5ef;
+      color: #2e2b26;
+      font-family: 'Switzer', sans-serif;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+    }
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; border-radius: inherit; }
+
+    /* ---------- brand identity ---------- */
+    :root {
+      --cedar: #4f5a4b;
+      --gold: #c89b5e;
+      --sand: #e5ddd0;
+      --deep: #27241f;
+      --cream: #faf7f0;
+      --shadow-soft: 0 12px 30px -12px rgba(40, 35, 30, 0.12);
+    }
+
+    /* ---------- typography ---------- */
+    h1, h2, h3, .heading {
+      font-family: 'EB Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .sans { font-family: 'Switzer', sans-serif; }
+    .small-caps { font-variant: small-caps; letter-spacing: 0.06em; }
+
+    /* ---------- navigation (floating shelf) ---------- */
+    .nav-shelf {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 2rem 0.8rem 2.5rem;
+      background: rgba(255, 252, 245, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(200, 155, 94, 0.15);
+      margin-bottom: 1rem;
+    }
+    .logo {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--deep);
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .logo span { color: var(--gold); font-size: 2.2rem; line-height: 1; }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .nav-links a { border-bottom: 2px solid transparent; transition: 0.2s; }
+    .nav-links a:hover { border-bottom-color: var(--gold); }
+    .nav-links li { list-style: none; }
+
+    /* ---------- about hero (inverted, story-led) ---------- */
+    .about-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      background: var(--cream);
+      padding: 3rem 3rem 2.5rem 3rem;
+      border-radius: 60px 20px 60px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(200, 155, 94, 0.1);
+    }
+    .about-hero .hero-text { align-self: center; }
+    .about-hero .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .about-hero h1 {
+      font-size: 4.2rem;
+      line-height: 1.0;
+      margin: 0.8rem 0 1rem;
+    }
+    .about-hero p {
+      font-size: 1.2rem;
+      font-family: 'EB Garamond', serif;
+      color: #4d4841;
+      max-width: 90%;
+    }
+    .about-image {
+      border-radius: 120px 20px 120px 20px;
+      overflow: hidden;
+      background: #d6cdbc;
+      aspect-ratio: 4/3;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23d6cdbc"/><path d="M80 220 L120 140 L160 190 L220 90 L280 170 L330 110 L380 160 L350 240 L70 250Z" fill="%23b8aa94" opacity="0.4"/><circle cx="180" cy="70" r="40" fill="%23c89b5e" opacity="0.3"/><circle cx="320" cy="200" r="30" fill="%234f5a4b" opacity="0.2"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* ---------- mission / values (cards) ---------- */
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .mission-card {
+      background: white;
+      padding: 2rem 1.8rem;
+      border-radius: 40px 12px 40px 12px;
+      box-shadow: var(--shadow-soft);
+      border-left: 6px solid var(--gold);
+    }
+    .mission-card .icon { font-size: 2.4rem; line-height: 1; margin-bottom: 0.3rem; }
+    .mission-card h3 { font-size: 1.6rem; margin: 0.5rem 0 0.5rem; }
+    .mission-card p { color: #4f4a42; }
+
+    /* ---------- team / story (split) ---------- */
+    .split-story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      background: var(--cream);
+      border-radius: 40px 120px 40px 120px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .split-story .left { background: var(--deep); color: #efe8df; padding: 2rem; border-radius: 30px 8px 30px 8px; }
+    .split-story .left h2 { color: var(--gold); margin-bottom: 0.5rem; }
+    .split-story .right { background: white; padding: 2rem; border-radius: 8px 30px 8px 30px; }
+    .split-story .right table { width: 100%; border-collapse: collapse; }
+    .split-story .right td { padding: 0.6rem 0; border-bottom: 1px solid #d9d0c0; }
+
+    /* ---------- timeline (editorial) ---------- */
+    .timeline-editorial {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 0.2fr 1fr 0.8fr;
+      gap: 1.8rem;
+      background: white;
+      padding: 1.8rem 2rem;
+      border-radius: 80px 12px 80px 12px;
+      box-shadow: var(--shadow-soft);
+      border-right: 8px solid var(--gold);
+    }
+    .timeline-item .date {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .timeline-item .content h4 { font-size: 1.6rem; }
+    .timeline-item .content p { color: #4a453e; }
+    .timeline-item .meta { align-self: center; text-align: right; font-size: 0.8rem; text-transform: uppercase; }
+
+    /* ---------- footer ---------- */
+    .footer-original {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      background: #2b2823;
+      color: #d8d0c4;
+      padding: 3.5rem 3rem 2.5rem;
+      border-radius: 120px 20px 120px 20px;
+      margin-top: 2rem;
+    }
+    .footer-original a { color: #b8aa94; border-bottom: 1px dotted #5e5545; }
+    .footer-original .brand-foot span { color: var(--gold); font-size: 2rem; }
+    .footer-col h5 { color: var(--gold); margin-bottom: 1.2rem; font-size: 0.9rem; letter-spacing: 0.1em; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .about-hero, .split-story { grid-template-columns: 1fr; }
+      .mission-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .footer-original { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 550px) {
+      .footer-original { grid-template-columns: 1fr; }
+      .about-hero h1 { font-size: 3rem; }
+    }
+
+    .badge { display: inline-block; background: var(--gold); color: white; padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.7rem; letter-spacing: 0.05em; }
+    .mt-2 { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation shelf -->
+  <nav class="nav-shelf">
+    <div class="logo"><span>⏣</span> Golden Cedar Retreat</div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" style="border-bottom-color: var(--gold);">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html">CATEGORIES</a></li>
+      <li><a href="disclamier.html">DISCLAMIER</a></li>
+    </div>
+  </nav>
+
+  <!-- about hero -->
+  <section class="about-hero">
+    <div class="hero-text">
+      <div class="label">⏤ rooted in purpose</div>
+      <h1>About <br><span style="color:var(--gold);">Golden Cedar</span></h1>
+      <p>We are a retreat for the grounded gardener — a place where perennial wisdom meets hands-on craft. Founded in 2018, our journal explores the intersection of ecology, heritage, and the quiet joy of tending the land.</p>
+      <div style="margin-top: 1.2rem;"><span class="badge">since 2018</span> <span style="margin-left: 0.8rem; font-family:'EB Garamond'; font-size:1.1rem;">🌲 200+ essays · 12k subscribers</span></div>
+    </div>
+    <div class="about-image"></div>
+  </section>
+
+  <!-- mission / values (3 cards) -->
+  <div class="mission-grid">
+    <div class="mission-card">
+      <div class="icon">🌱</div>
+      <h3>Slow gardening</h3>
+      <p>We champion patience over speed. Deep soil, heirloom varieties, and observation as the gardener’s primary tool.</p>
+    </div>
+    <div class="mission-card" style="border-left-color: #4f5a4b;">
+      <div class="icon">📖</div>
+      <h3>Evidence-based</h3>
+      <p>Every article draws from agroecology, historical practice, and field trials. We bridge science and tradition.</p>
+    </div>
+    <div class="mission-card" style="border-left-color: #b8aa94;">
+      <div class="icon">🤝</div>
+      <h3>Community</h3>
+      <p>We believe in shared knowledge. Our network of contributors includes farmers, botanists, and passionate amateurs.</p>
+    </div>
+  </div>
+
+  <!-- split story: our roots + team -->
+  <div class="split-story">
+    <div class="left">
+      <h2>“The garden is a mirror.”</h2>
+      <p style="font-family:'EB Garamond'; font-size:1.2rem;">—  We started as a small group of gardeners in the Pacific Northwest, trading seeds and stories. Today, Golden Cedar is a global community of soil stewards.</p>
+      <div style="margin-top:1.5rem; background:#3f3a33; padding:1rem; border-radius: 20px 4px 20px 4px;">
+        <span style="color:var(--gold);">⬤ 2026 · 3 core editors</span> 
+        <span style="margin-left:1.5rem;">⚡ 15 contributing writers</span>
+      </div>
+    </div>
+    <div class="right">
+      <h3 style="font-size:1.4rem; margin-bottom:0.2rem;">⏤ Editorial team</h3>
+      <table>
+        <tr><th>Role</th><th>Name</th></tr>
+        <tr><td>Founder & Editor</td><td>Maya Cedar</td></tr>
+        <tr><td>Agroecology Lead</td><td>Dr. Helena Rye</td></tr>
+        <tr><td>Heritage Seeds</td><td>James Oka</td></tr>
+        <tr><td>Community & Events</td><td>Priya Singh</td></tr>
+      </table>
+      <div style="margin-top:1rem; background: #f1ebe2; border-radius: 20px 4px 20px 4px; padding:0.8rem;">
+        <strong>📬 Join us:</strong> We welcome pitches and stories from the field.
+      </div>
+    </div>
+  </div>
+
+  <!-- timeline: our journey (editorial) -->
+  <div class="timeline-editorial">
+    <div class="timeline-item">
+      <div class="date">2018</div>
+      <div class="content"><h4>First seed</h4><p>Golden Cedar launches as a small blog with 12 articles on raised beds and composting. The community begins.</p></div>
+      <div class="meta">🌱 4 contributors</div>
+    </div>
+    <div class="timeline-item">
+      <div class="date">2021</div>
+      <div class="content"><h4>Field studies</h4><p>We publish our first long-form investigation on mycorrhizal networks, partnering with university researchers.</p></div>
+      <div class="meta">📋 10k readers</div>
+    </div>
+    <div class="timeline-item">
+      <div class="date">2024</div>
+      <div class="content"><h4>Retreat & journal</h4><p>Our print journal debuts alongside a physical retreat in the Cascade foothills. We grow to 12k subscribers.</p></div>
+      <div class="meta">🪚 200+ essays</div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer-original">
+    <div class="brand-foot">
+      <div class="logo" style="color:#d8d0c4;"><span>⏣</span> Golden Cedar</div>
+      <p style="margin-top:0.6rem; max-width:260px; font-size:0.9rem; color:#b8aa94;">A retreat for the grounded gardener. Cultivating depth, not just produce.</p>
+      <p style="margin-top:1rem; font-size:0.7rem; color:#6f6558;">© 2026 · editorial policy · privacy</p>
+    </div>
+    <div class="footer-col"><h5>Journal</h5><ul><li><a href="#">Categories</a></li><li><a href="#">Archive</a></li><li><a href="#">Authors</a></li><li><a href="#">FAQ</a></li></ul></div>
+    <div class="footer-col"><h5>Resources</h5><ul><li><a href="#">Guides</a></li><li><a href="#">Infographics</a></li><li><a href="#">Sitemap</a></li><li><a href="#">Disclaimer</a></li></ul></div>
+    <div class="footer-col"><h5>Connect</h5><ul><li><a href="about.html">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookie policy</a></li></ul></div>
+  </footer>
+
+</div>
+</body>
+</html>

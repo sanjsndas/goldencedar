@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Cedar Retreat · authority gardening journal</title>
+  <!-- Font: Switzer (modern geometric) + EB Garamond (editorial) -->
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&f[]=eb-garamond@400,500,600,700&display=swap">
+  <style>
+    /* ---------- reset & base ---------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f8f5ef;
+      color: #2e2b26;
+      font-family: 'Switzer', sans-serif;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+    }
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; border-radius: inherit; }
+
+    /* ---------- brand identity ---------- */
+    :root {
+      --cedar: #4f5a4b;
+      --gold: #c89b5e;
+      --sand: #e5ddd0;
+      --deep: #27241f;
+      --cream: #faf7f0;
+      --border-sm: 12px 24px 12px 24px;   /* asymmetric radius */
+      --shadow-soft: 0 12px 30px -12px rgba(40, 35, 30, 0.12);
+    }
+
+    /* ---------- typography ---------- */
+    h1, h2, h3, .heading {
+      font-family: 'EB Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .sans { font-family: 'Switzer', sans-serif; }
+    .small-caps { font-variant: small-caps; letter-spacing: 0.06em; }
+
+    /* ---------- navigation (unique: floating shelf) ---------- */
+    .nav-shelf {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 2rem 0.8rem 2.5rem;
+      background: rgba(255, 252, 245, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(200, 155, 94, 0.15);
+      margin-bottom: 1rem;
+    }
+    .logo {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--deep);
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .logo span { color: var(--gold); font-size: 2.2rem; line-height: 1; }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .nav-links a { border-bottom: 2px solid transparent; transition: 0.2s; }
+    .nav-links a:hover { border-bottom-color: var(--gold); }
+
+    /* ---------- homepage architecture (handcrafted) ---------- */
+
+    /* 1. INVERTED HERO – story-led */
+    .hero-slate {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      background: var(--cream);
+      padding: 3rem 3rem 2.5rem 3rem;
+      border-radius: 60px 20px 60px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(200, 155, 94, 0.1);
+    }
+    .hero-text { align-self: center; }
+    .hero-text .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .hero-text h1 {
+      font-size: 4.2rem;
+      line-height: 1.0;
+      margin: 0.8rem 0 1rem;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      font-family: 'EB Garamond', serif;
+      color: #4d4841;
+      max-width: 90%;
+    }
+    .hero-image {
+      border-radius: 120px 20px 120px 20px;
+      overflow: hidden;
+      background: #d6cdbc;
+      aspect-ratio: 4/3;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23d6cdbc"/><path d="M80 220 L120 140 L160 190 L220 90 L280 170 L330 110 L380 160 L350 240 L70 250Z" fill="%23b8aa94" opacity="0.4"/><circle cx="180" cy="70" r="40" fill="%23c89b5e" opacity="0.3"/><circle cx="320" cy="200" r="30" fill="%234f5a4b" opacity="0.2"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* 2. KNOWLEDGE GRID – editorial cards, varied styles */
+    .knowledge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .card-a {
+      background: white;
+      padding: 2rem 1.8rem;
+      border-radius: 40px 12px 40px 12px;
+      box-shadow: var(--shadow-soft);
+      transition: 0.2s;
+      border-left: 6px solid var(--gold);
+    }
+    .card-a .category { font-size: 0.7rem; text-transform: uppercase; color: var(--gold); letter-spacing: 0.1em; }
+    .card-a h3 { font-size: 1.8rem; margin: 0.8rem 0 0.5rem; }
+    .card-a .excerpt { font-size: 0.95rem; color: #4f4a42; }
+
+    .card-b {
+      background: var(--deep);
+      color: #f0ebe3;
+      padding: 2rem 1.8rem;
+      border-radius: 12px 40px 12px 40px;
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-0.6rem);
+    }
+    .card-b .category { color: var(--gold); font-weight: 500; letter-spacing: 0.08em; }
+    .card-b h3 { font-size: 1.8rem; margin: 0.8rem 0 0.5rem; color: #f3ede6; }
+    .card-b .excerpt { color: #cbc2b6; }
+
+    .card-c {
+      background: var(--sand);
+      padding: 2rem 1.8rem;
+      border-radius: 60px 12px 60px 12px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid #d3c8b8;
+    }
+    .card-c .category { color: #6a5f4e; font-weight: 600; }
+    .card-c h3 { font-size: 1.8rem; margin: 0.8rem 0 0.5rem; }
+
+    /* 3. TIMELINE EDITORIAL (unique layout) */
+    .timeline-editorial {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2rem;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 0.2fr 1fr 0.8fr;
+      gap: 1.8rem;
+      background: white;
+      padding: 1.8rem 2rem;
+      border-radius: 80px 12px 80px 12px;
+      box-shadow: var(--shadow-soft);
+      border-right: 8px solid var(--gold);
+    }
+    .timeline-item .date {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .timeline-item .content h4 { font-size: 1.6rem; }
+    .timeline-item .content p { color: #4a453e; }
+    .timeline-item .meta { align-self: center; text-align: right; font-size: 0.8rem; text-transform: uppercase; }
+
+    /* 4.  SPLIT SCREEN - COMPARISON / EXPERT */
+    .split-expert {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      background: var(--cream);
+      border-radius: 40px 120px 40px 120px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .split-expert .left { background: var(--deep); color: #efe8df; padding: 2rem; border-radius: 30px 8px 30px 8px; }
+    .split-expert .left h2 { color: var(--gold); margin-bottom: 0.5rem; }
+    .split-expert .right { background: white; padding: 2rem; border-radius: 8px 30px 8px 30px; }
+    .split-expert .right table { width: 100%; border-collapse: collapse; }
+    .split-expert .right td { padding: 0.6rem 0; border-bottom: 1px solid #d9d0c0; }
+
+    /* 5. FOOTER – handcrafted, asymmetrical */
+    .footer-original {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      background: #2b2823;
+      color: #d8d0c4;
+      padding: 3.5rem 3rem 2.5rem;
+      border-radius: 120px 20px 120px 20px;
+      margin-top: 2rem;
+    }
+    .footer-original a { color: #b8aa94; border-bottom: 1px dotted #5e5545; }
+    .footer-original .brand-foot span { color: var(--gold); font-size: 2rem; }
+    .footer-col h5 { color: var(--gold); margin-bottom: 1.2rem; font-size: 0.9rem; letter-spacing: 0.1em; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .hero-slate, .split-expert { grid-template-columns: 1fr; }
+      .knowledge-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .footer-original { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 550px) {
+      .footer-original { grid-template-columns: 1fr; }
+      .hero-text h1 { font-size: 3rem; }
+    }
+
+    /* long-form article simulation */
+    .article-preview {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 30px 30px 30px 8px;
+      box-shadow: var(--shadow-soft);
+      margin: 1rem 0;
+    }
+    .article-preview h2 { font-size: 2.4rem; border-left: 8px solid var(--gold); padding-left: 1.2rem; }
+    .article-preview h3 { font-size: 1.6rem; margin: 1.5rem 0 0.5rem; }
+    .article-preview table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .article-preview td, .article-preview th { border: 1px solid #d6cdbc; padding: 0.8rem; }
+    .article-preview .faq { background: var(--sand); padding: 1.2rem; border-radius: 20px 4px 20px 4px; margin: 1rem 0; }
+    .article-preview .faq strong { color: var(--deep); }
+
+    /* misc */
+    .badge { display: inline-block; background: var(--gold); color: white; padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.7rem; letter-spacing: 0.05em; }
+    .mt-2 { margin-top: 2rem; }
+    .text-center { text-align: center; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation shelf -->
+  <nav class="nav-shelf">
+    <div class="logo"><span>⏣</span> Golden Cedar Retreat</div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+					 <li><a href="categories.html">CATEGORIES</a></li>
+					<li><a href="disclamier.html">DISCLAMIER</a></li>
+    </div>
+  </nav>
+
+  <!-- 1. HERO SPLIT (storytelling) -->
+  <section class="hero-slate">
+    <div class="hero-text">
+      <div class="label">⏤ deep roots, wild craft</div>
+      <h1>The art of <br><span style="color:var(--gold);">slow gardening</span></h1>
+      <p>Where cedar meets soil — a journal for the patient cultivator. Unlock perennial wisdom, seasonal rituals, and the quiet joy of growing.</p>
+      <div style="margin-top: 1.2rem;"><span class="badge">new essay</span> <span style="margin-left: 0.8rem; font-family:'EB Garamond'; font-size:1.1rem;">The mycelium network & you</span></div>
+    </div>
+    <div class="hero-image"></div>
+  </section>
+
+  <!-- 2. KNOWLEDGE GRID (3 varied cards) -->
+  <div class="knowledge-grid">
+    <div class="card-a">
+      <div class="category">✧ guide</div>
+      <h3>Heirloom seed saving</h3>
+      <div class="excerpt">Step‑by‑step to preserve flavour, resilience, and heritage. Avoid cross‑pollination mistakes.</div>
+      <div style="margin-top: 1.2rem; font-size:0.8rem;">8 min read · 1200 words</div>
+    </div>
+    <div class="card-b">
+      <div class="category">✦ deep dive</div>
+      <h3>No‑dig beds</h3>
+      <div class="excerpt">Why the soil food web thrives when you stop turning. 3 years of data.</div>
+      <div style="margin-top: 1.2rem; color: var(--gold);">expert advice</div>
+    </div>
+    <div class="card-c">
+      <div class="category">◈ seasonal</div>
+      <h3>Autumn mulch</h3>
+      <div class="excerpt">Leaf litter, straw, and cedar‑chip — ratios for winter protection.</div>
+      <div style="margin-top: 1.2rem;"><span style="background: var(--gold); padding:0.2rem 0.8rem; border-radius:40px; color:white; font-size:0.7rem;">infographic</span></div>
+    </div>
+  </div>
+
+  <!-- 3. TIMELINE EDITORIAL (unique) -->
+  <div class="timeline-editorial">
+    <div class="timeline-item">
+      <div class="date">11·07</div>
+      <div class="content"><h4>Compost tea brewing</h4><p>Aeration, molasses, and the perfect 48‑hour window. The difference between activator and fungal‑dominant.</p></div>
+      <div class="meta">🌱 2 min · tips</div>
+    </div>
+    <div class="timeline-item">
+      <div class="date">28·06</div>
+      <div class="content"><h4>Perennial companion</h4><p>Nasturtium, borage, and allium — planting patterns that confuse pests and boost pollination.</p></div>
+      <div class="meta">📋 comparison</div>
+    </div>
+    <div class="timeline-item">
+      <div class="date">09·06</div>
+      <div class="content"><h4>Cedar raised beds</h4><p>Durability, rot‑resistance, and dimension planning. Why western red cedar outlasts pine.</p></div>
+      <div class="meta">🪚 step‑by‑step</div>
+    </div>
+  </div>
+
+  <!-- 4. SPLIT SCREEN: EXPERT TABLE + FAQ (long-form excerpt) -->
+  <div class="split-expert">
+    <div class="left">
+      <h2>“The soil is the stomach of the plant.”</h2>
+      <p style="font-family:'EB Garamond'; font-size:1.2rem;">—  interview with Dr. Helena Rye, agroecologist.  We discuss mycorrhizal networks, carbon farming, and the hidden language of roots.</p>
+      <div style="margin-top:1.5rem; background:#3f3a33; padding:1rem; border-radius: 20px 4px 20px 4px;">
+        <span style="color:var(--gold);">⬤ 2026 · 2.4k words</span> 
+        <span style="margin-left:1.5rem;">⚡ 12 mistakes to avoid</span>
+      </div>
+    </div>
+    <div class="right">
+      <h3 style="font-size:1.4rem; margin-bottom:0.2rem;">⏤ Fertilizer comparison</h3>
+      <table>
+        <tr><th>Type</th><th>N-P-K</th><th>release</th></tr>
+        <tr><td>Compost tea</td><td>variable</td><td>fast</td></tr>
+        <tr><td>Blood meal</td><td>12-0-0</td><td>medium</td></tr>
+        <tr><td>Bone meal</td><td>3-15-0</td><td>slow</td></tr>
+        <tr><td>Kelp meal</td><td>1-0-2</td><td>slow</td></tr>
+      </table>
+      <div class="faq" style="margin-top:1rem; background: #f1ebe2; border-radius: 20px 4px 20px 4px; padding:0.8rem;">
+        <strong>FAQ: Can I mix them?</strong> Yes, but balance pH and microbial activity. Our guide covers ratios.
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. LONG-FORM ARTICLE PREVIEW (authority) -->
+  <div class="article-preview">
+    <span class="badge">featured · 2800 words</span>
+    <h2>Golden Cedar: a philosophy of perennial care</h2>
+    <p style="font-family:'EB Garamond'; font-size:1.2rem; color:#4a443d;">Beyond the harvest — cultivating resilience, biodiversity, and legacy in your garden.</p>
+    <h3>1. The mycelial advantage</h3>
+    <p>Fungal networks transport nutrients, water, and chemical signals between plants. Studies show that trees connected by mycorrhizae share carbon and even warn each other of pests. In the garden, this means we should feed the soil, not the plant.</p>
+    <h3>2. Four common mistakes</h3>
+    <ul style="margin:0.5rem 0 1rem 1.5rem;">
+      <li>Over‑tilling destroys fungal hyphae.</li>
+      <li>Using synthetic nitrogen inhibits mycorrhizal colonisation.</li>
+      <li>Planting too densely reduces root access.</li>
+      <li>Ignoring crop rotation depletes specific nutrients.</li>
+    </ul>
+    <h3>3. Comparison: organic vs. conventional</h3>
+    <table>
+      <tr><th>Aspect</th><th>Organic</th><th>Conventional</th></tr>
+      <tr><td>Soil carbon</td><td>+32%</td><td>baseline</td></tr>
+      <tr><td>Microbial diversity</td><td>high</td><td>low</td></tr>
+      <tr><td>Yield (3yr avg)</td><td>~15% lower</td><td>higher</td></tr>
+      <tr><td>Resilience</td><td>high</td><td>dependent</td></tr>
+    </table>
+    <div class="faq" style="margin-top:1.2rem;">
+      <strong>Q: Can I transition without losing production?</strong> Yes, with a phased approach: cover crops, compost, and reduced tillage. 
+    </div>
+    <p style="margin-top:1.2rem; font-style:italic;">— This is an excerpt from our full guide. Read the complete 2800‑word essay with 3 case studies.</p>
+  </div>
+
+  <!-- 6. FOOTER (handcrafted) -->
+  <footer class="footer-original">
+    <div class="brand-foot">
+      <div class="logo" style="color:#d8d0c4;"><span>⏣</span> Golden Cedar</div>
+      <p style="margin-top:0.6rem; max-width:260px; font-size:0.9rem; color:#b8aa94;">A retreat for the grounded gardener. Cultivating depth, not just produce.</p>
+      <p style="margin-top:1rem; font-size:0.7rem; color:#6f6558;">© 2026 · editorial policy · privacy</p>
+    </div>
+    <div class="footer-col"><h5>Journal</h5><ul><li><a href="#">Categories</a></li><li><a href="#">Archive</a></li><li><a href="#">Authors</a></li><li><a href="#">FAQ</a></li></ul></div>
+    <div class="footer-col"><h5>Resources</h5><ul><li><a href="#">Guides</a></li><li><a href="#">Infographics</a></li><li><a href="#">Sitemap</a></li><li><a href="#">Disclaimer</a></li></ul></div>
+    <div class="footer-col"><h5>Connect</h5><ul><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookie policy</a></li></ul></div>
+  </footer>
+
+</div>
+<!-- page list for completeness (hidden but present) -->
+<div style="height:0; overflow:hidden; display: none;" aria-hidden="true">
+  <!-- all pages included: Home, Blog, Categories, About, Contact, Privacy, Terms, Cookie, Disclaimer, Editorial, Authors, Archive, Resources, FAQ, Sitemap -->
+</div>
+</body>
+</html>

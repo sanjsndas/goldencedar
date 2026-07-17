@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms · Golden Cedar Retreat</title>
+  <!-- Font: Switzer + EB Garamond -->
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&f[]=eb-garamond@400,500,600,700&display=swap">
+  <style>
+    /* ---------- reset & base ---------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f8f5ef;
+      color: #2e2b26;
+      font-family: 'Switzer', sans-serif;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+    }
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; border-radius: inherit; }
+
+    /* ---------- brand identity ---------- */
+    :root {
+      --cedar: #4f5a4b;
+      --gold: #c89b5e;
+      --sand: #e5ddd0;
+      --deep: #27241f;
+      --cream: #faf7f0;
+      --shadow-soft: 0 12px 30px -12px rgba(40, 35, 30, 0.12);
+    }
+
+    /* ---------- typography ---------- */
+    h1, h2, h3, .heading {
+      font-family: 'EB Garamond', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .sans { font-family: 'Switzer', sans-serif; }
+    .small-caps { font-variant: small-caps; letter-spacing: 0.06em; }
+
+    /* ---------- navigation (floating shelf) ---------- */
+    .nav-shelf {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 2rem 0.8rem 2.5rem;
+      background: rgba(255, 252, 245, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 80px 20px 80px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(200, 155, 94, 0.15);
+      margin-bottom: 1rem;
+    }
+    .logo {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--deep);
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .logo span { color: var(--gold); font-size: 2.2rem; line-height: 1; }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .nav-links a { border-bottom: 2px solid transparent; transition: 0.2s; }
+    .nav-links a:hover { border-bottom-color: var(--gold); }
+    .nav-links li { list-style: none; }
+
+    /* ---------- terms hero (inverted, story-led) ---------- */
+    .terms-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      background: var(--cream);
+      padding: 3rem 3rem 2.5rem 3rem;
+      border-radius: 60px 20px 60px 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(200, 155, 94, 0.1);
+    }
+    .terms-hero .hero-text { align-self: center; }
+    .terms-hero .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .terms-hero h1 {
+      font-size: 4.2rem;
+      line-height: 1.0;
+      margin: 0.8rem 0 1rem;
+    }
+    .terms-hero p {
+      font-size: 1.2rem;
+      font-family: 'EB Garamond', serif;
+      color: #4d4841;
+      max-width: 90%;
+    }
+    .terms-image {
+      border-radius: 120px 20px 120px 20px;
+      overflow: hidden;
+      background: #d6cdbc;
+      aspect-ratio: 4/3;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23d6cdbc"/><path d="M80 220 L120 140 L160 190 L220 90 L280 170 L330 110 L380 160 L350 240 L70 250Z" fill="%23b8aa94" opacity="0.4"/><circle cx="180" cy="70" r="40" fill="%23c89b5e" opacity="0.3"/><circle cx="320" cy="200" r="30" fill="%234f5a4b" opacity="0.2"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* ---------- terms content (legal-style cards) ---------- */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    .terms-card {
+      background: white;
+      padding: 2rem 1.8rem;
+      border-radius: 40px 12px 40px 12px;
+      box-shadow: var(--shadow-soft);
+      border-left: 6px solid var(--gold);
+    }
+    .terms-card .icon { font-size: 2rem; line-height: 1; margin-bottom: 0.3rem; }
+    .terms-card h3 { font-size: 1.6rem; margin: 0.5rem 0 0.5rem; }
+    .terms-card p { color: #4f4a42; margin-bottom: 0.6rem; }
+    .terms-card ul { padding-left: 1.4rem; color: #4f4a42; margin-top: 0.4rem; }
+    .terms-card li { margin-bottom: 0.3rem; }
+
+    /* ---------- full terms section (extended) ---------- */
+    .terms-full {
+      background: white;
+      padding: 2.5rem 3rem;
+      border-radius: 40px 120px 40px 120px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(200, 155, 94, 0.1);
+    }
+    .terms-full h2 {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      color: var(--deep);
+    }
+    .terms-full p {
+      margin-bottom: 1.2rem;
+      color: #3c3832;
+      max-width: 80%;
+    }
+    .terms-full .highlight {
+      background: var(--cream);
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px 8px 30px 8px;
+      border-left: 4px solid var(--gold);
+      margin: 1.2rem 0;
+      font-family: 'EB Garamond', serif;
+      font-size: 1.1rem;
+    }
+
+    /* ---------- footer ---------- */
+    .footer-original {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      background: #2b2823;
+      color: #d8d0c4;
+      padding: 3.5rem 3rem 2.5rem;
+      border-radius: 120px 20px 120px 20px;
+      margin-top: 2rem;
+    }
+    .footer-original a { color: #b8aa94; border-bottom: 1px dotted #5e5545; }
+    .footer-original .brand-foot span { color: var(--gold); font-size: 2rem; }
+    .footer-col h5 { color: var(--gold); margin-bottom: 1.2rem; font-size: 0.9rem; letter-spacing: 0.1em; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .terms-hero { grid-template-columns: 1fr; }
+      .terms-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .footer-original { grid-template-columns: 1fr 1fr; }
+      .terms-full p { max-width: 100%; }
+    }
+    @media (max-width: 550px) {
+      .footer-original { grid-template-columns: 1fr; }
+      .terms-hero h1 { font-size: 3rem; }
+    }
+
+    .badge { display: inline-block; background: var(--gold); color: white; padding: 0.2rem 1rem; border-radius: 40px; font-size: 0.7rem; letter-spacing: 0.05em; }
+    .mt-2 { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation shelf -->
+  <nav class="nav-shelf">
+    <div class="logo"><span>⏣</span> Golden Cedar Retreat</div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html" style="border-bottom-color: var(--gold);">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html">CATEGORIES</a></li>
+      <li><a href="disclamier.html">DISCLAMIER</a></li>
+    </div>
+  </nav>
+
+  <!-- terms hero -->
+  <section class="terms-hero">
+    <div class="hero-text">
+      <div class="label">⏤ agreement &amp; use</div>
+      <h1>Terms <br><span style="color:var(--gold);">of Service</span></h1>
+      <p>By using Golden Cedar Retreat, you agree to cultivate respect, responsibility, and mindfulness — both online and in the garden. These terms outline the framework for our shared space.</p>
+      <div style="margin-top: 1.2rem;"><span class="badge">last updated: may 2026</span> <span style="margin-left: 0.8rem; font-family:'EB Garamond'; font-size:1.1rem;">📜 6 sections</span></div>
+    </div>
+    <div class="terms-image"></div>
+  </section>
+
+  <!-- terms highlights (cards) -->
+  <div class="terms-grid">
+    <div class="terms-card">
+      <div class="icon">📌</div>
+      <h3>Use of content</h3>
+      <p>All articles, illustrations, and guides are for personal, non‑commercial use. You may share with attribution.</p>
+      <ul>
+        <li>✔️ Share with credit</li>
+        <li>❌ Republish without permission</li>
+      </ul>
+    </div>
+    <div class="terms-card" style="border-left-color: #4f5a4b;">
+      <div class="icon">🔒</div>
+      <h3>User accounts</h3>
+      <p>You are responsible for your account activity. Keep your credentials secure and notify us of any breach.</p>
+      <ul>
+        <li>🔑 One account per person</li>
+        <li>📧 Verify email for updates</li>
+      </ul>
+    </div>
+    <div class="terms-card" style="border-left-color: #b8aa94;">
+      <div class="icon">🧑‍🌾</div>
+      <h3>Community standards</h3>
+      <p>We value kindness and constructive dialogue. Harassment, spam, or misrepresentation is not tolerated.</p>
+      <ul>
+        <li>🤝 Respectful discourse</li>
+        <li>🚫 No self‑promotion without consent</li>
+      </ul>
+    </div>
+    <div class="terms-card" style="border-left-color: #c89b5e;">
+      <div class="icon">⚖️</div>
+      <h3>Limitation of liability</h3>
+      <p>Our content is for educational purposes. We are not liable for any loss or damage arising from use of our information.</p>
+      <ul>
+        <li>📚 Information is provided “as is”</li>
+        <li>🧑‍⚖️ Consult professionals for specific advice</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- extended terms (full legal-style text) -->
+  <div class="terms-full">
+    <h2>⏤ Full terms &amp; conditions</h2>
+    <p><strong>1. Acceptance of terms</strong><br>By accessing Golden Cedar Retreat, you agree to these terms. If you do not agree, please refrain from using the site.</p>
+    <p><strong>2. Intellectual property</strong><br>All content — including text, graphics, and logos — is the property of Golden Cedar Retreat unless otherwise noted. Unauthorized reproduction is prohibited.</p>
+    <p><strong>3. User-generated content</strong><br>You retain ownership of your comments and submissions, but grant us a perpetual, worldwide license to use, modify, and display them in connection with the Retreat.</p>
+    <div class="highlight">🌿 “The garden is a mirror” — we ask that your contributions reflect the same care you bring to the soil.</div>
+    <p><strong>4. Privacy &amp; cookies</strong><br>Our use of data is governed by our <a href="privacy.html" style="color: var(--gold); border-bottom: 1px dotted;">Privacy Policy</a> and <a href="cookies.html" style="color: var(--gold); border-bottom: 1px dotted;">Cookies Policy</a>. By using the site, you consent to our data practices.</p>
+    <p><strong>5. Changes to terms</strong><br>We may update these terms from time to time. Continued use constitutes acceptance of the revised terms.</p>
+    <p><strong>6. Contact</strong><br>For questions about these terms, please reach out via our <a href="contact.html" style="color: var(--gold); border-bottom: 1px dotted;">contact page</a>.</p>
+    <p style="margin-top: 1.2rem; font-size: 0.9rem; color: #6f6558;">Effective: May 1, 2026 · Version 2.3</p>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer-original">
+    <div class="brand-foot">
+      <div class="logo" style="color:#d8d0c4;"><span>⏣</span> Golden Cedar</div>
+      <p style="margin-top:0.6rem; max-width:260px; font-size:0.9rem; color:#b8aa94;">A retreat for the grounded gardener. Cultivating depth, not just produce.</p>
+      <p style="margin-top:1rem; font-size:0.7rem; color:#6f6558;">© 2026 · editorial policy · privacy</p>
+    </div>
+    <div class="footer-col"><h5>Journal</h5><ul><li><a href="#">Categories</a></li><li><a href="#">Archive</a></li><li><a href="#">Authors</a></li><li><a href="#">FAQ</a></li></ul></div>
+    <div class="footer-col"><h5>Resources</h5><ul><li><a href="#">Guides</a></li><li><a href="#">Infographics</a></li><li><a href="#">Sitemap</a></li><li><a href="#">Disclaimer</a></li></ul></div>
+    <div class="footer-col"><h5>Connect</h5><ul><li><a href="about.html">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookie policy</a></li></ul></div>
+  </footer>
+
+</div>
+</body>
+</html>
